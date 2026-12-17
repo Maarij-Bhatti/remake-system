@@ -130,6 +130,7 @@ All of these run locally and none of them spends credits.
 | `edit_cut.py` | The edit, with no lip-sync drift |
 | `check_lipsync.py` | Sound vs picture per shot; passes within ±1 frame |
 | `side_by_side_html.py` | Adds or refreshes a reference-vs-ours section in the HTML report |
+| `rebrand_report.py` | Puts Phazor Media (`settings.yaml → report_brand`) on the HTML report: tab title, header, wordmark, footers and print footer, with no link to the breakdown tool. Runs automatically after `part_one_only.py` and `side_by_side_html.py` |
 
 ## Never in this repo
 
@@ -147,3 +148,7 @@ The `.gitignore` keeps all of these out:
 - **"SenseVoice model missing":** run `rea-video asr <any video>` once, or `./install.sh` again.
 - **No Higgsfield tools in Claude Code:** connect Higgsfield on claude.ai (step 5), then restart Claude Code.
 - **`/remake` can't find a product's elements:** check that you connected the shared team account, not a personal one, and that the elements follow the names in `brands/_TEMPLATE product kit.md`.
+
+## Credits
+
+The reference breakdown uses [rea-video](https://github.com/JuneYaooo/rea-video) (Apache-2.0), installed unmodified. See `NOTICE`. Reports carry the Phazor Media name instead of rea-video's branding.

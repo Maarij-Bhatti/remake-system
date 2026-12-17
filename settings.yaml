@@ -18,6 +18,9 @@ video:
   note: check rates with Higgsfield estimate_video_cost / estimate_image_cost before each quote (free)
 upscale_per_4s: {bytedance_standard_1080p: 0.81, bytedance_pro_1080p: 8.08, video_upscale: 2}
 
+# --- Report ---------------------------------------------------------------
+report_brand: Phazor Media          # name shown on every HTML report (title, header, wordmark, footers); the breakdown tool's branding is removed from our copy
+
 # --- Edit ------------------------------------------------------------------
 edit:
   fps: 24

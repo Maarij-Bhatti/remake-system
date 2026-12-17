@@ -28,3 +28,4 @@ t=re.sub(rf"<section id='{re.escape(sid)}'>.*?</section>","",t,flags=re.S)
 if ".sbsgrid{" not in t: sec=CSS+"<div class='part'><span>Part two</span><h1>Our remake vs the reference</h1></div><a id='sbs'></a>"+sec
 k="<footer class='credit'>"; t=t.replace(k,sec+k,1)
 open(R,"w",encoding="utf-8").write(t); print("ok",len(cells),"cells")
+subprocess.run([sys.executable,"-I",os.path.join(os.path.dirname(os.path.abspath(__file__)),"rebrand_report.py"),R],check=True)

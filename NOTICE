@@ -1,0 +1,7 @@
+Remake System
+Copyright 2026 Phazor Media
+
+This package runs rea-video (https://github.com/JuneYaooo/rea-video), Copyright 2026 JuneYaooo,
+licensed under the Apache License, Version 2.0. rea-video is installed from its own repository
+and is not modified; its LICENSE and NOTICE files remain with it. Reports made by this package
+replace rea-video's report branding with the team's name (settings.yaml → report_brand).
