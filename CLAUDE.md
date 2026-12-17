@@ -12,7 +12,7 @@ This repo remakes a reference ad shot by shot. Run it with `/remake`; the steps 
 4. **No music** unless the brief asks for it.
 5. **480p by default.** Upscaling is optional, off by default, and quoted before any credits.
 6. **Product consistency:**
-   - The product always comes from its kit's locked references (`brands/<brand>/<product>.md`); never generate it from text alone.
+   - The product always comes from its locked elements in the **shared Higgsfield account**. Text rules are in the main product element's description (`elements_get`). Never generate the product from text alone.
    - Check its real size and scale against a hand and a face in QC.
    - Where the brief gives a product size or texture, the brief wins.
 7. **Voice consistency:** one locked voice per character (`voices.json`). Check pitch with `tools/pitch_check.py`.
@@ -23,5 +23,6 @@ This repo remakes a reference ad shot by shot. Run it with `/remake`; the steps 
     - Never run its `plan`, `remake`, `remake-run`, `drive`, `code-remake` or `assemble` steps.
     - Never edit its repo.
 11. **Tools:** run them as `tools/py tools/<name>.py`. Settings live in `config.yaml` (per machine, not in git) and `settings.yaml` (team-wide).
-12. **Never commit** keys, `.env` files, `config.yaml`, media (video, frames, audio), reference ads, brief text, brand product kits or model weights. Keep the repo brand-agnostic: no brand or product names.
-13. **Repo:** private, under the owner's account, with no collaborators unless the owner adds them.
+12. **Higgsfield:** the whole team uses one shared account. Characters, locations, products and voices are reused from its elements. Ask before creating or editing elements there; it changes them for everyone.
+13. **Never commit** keys, `.env` files, `config.yaml`, media (video, frames, audio), reference ads, brief text, brand product kits or model weights. Keep the repo brand-agnostic: no brand or product names.
+14. **Repo:** private, under the owner's account, with no collaborators unless the owner adds them.

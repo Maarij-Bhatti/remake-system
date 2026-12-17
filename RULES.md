@@ -20,7 +20,8 @@
 7. **Product consistency.** The product is never generated from text alone.
    - Every shot that shows the product gets the kit's locked reference images or elements.
    - The kit's real size, label, cap and hand rules are checked in QC (points 1–3), scale included.
-   - Where a brief gives a product size or texture, the brief wins and the kit gets updated.
+   - Where a brief gives a product size or texture, the brief wins for that video. The shared element is only changed after the approver OKs it.
+   - The kit lives in the shared Higgsfield account: the product elements' images, plus the text rules in the main element's description.
 8. **Voice consistency.**
    - Each character has one locked voice reference and a locked pitch, used for every line.
    - Every clip's pitch is checked against the lock (QC point 11, `tools/pitch_check.py`).

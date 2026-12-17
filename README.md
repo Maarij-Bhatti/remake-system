@@ -37,7 +37,7 @@ This is a private repo. Claude Code reads the key rules from `CLAUDE.md`.
 
 ## Set up on the office Mac Mini (or any Mac)
 
-Each person uses **their own** GitHub, Claude Code and Higgsfield sign-ins. No keys go in this repo.
+Each person uses **their own** GitHub and Claude Code sign-ins. Everyone connects the **same shared Higgsfield account**; get its sign-in from the account owner. No keys or passwords go in this repo.
 
 **1. Install Homebrew**, if it isn't there yet (from https://brew.sh). Then open a new Terminal.
 ```
@@ -64,18 +64,18 @@ cd ~/remake-system
 ./install.sh
 ```
 
-**4. Set this Mac's settings and add product kits:** the approver, output folder, brands folder and Higgsfield workspace. The resolution is already 480p.
+**4. Set this Mac's settings:** the approver, output folder and Higgsfield elements scope. The resolution is already 480p.
 ```
 open -e ~/remake-system/config.yaml
 ```
-Copy `brands/_TEMPLATE product kit.md` to `brands/<brand>/<product>.md` for each product, or point `brands_dir` at the team's shared kits folder.
+Nothing else needs copying: product, character and location references are elements in the shared Higgsfield account (see "Product kits" below).
 
 **5. Sign in to Claude Code and Higgsfield.**
 ```
 brew install --cask claude-code    # or: npm install -g @anthropic-ai/claude-code
 claude                             # then type /login and sign in with your own account
 ```
-Connect Higgsfield to your Claude account: on claude.ai, open **Settings → Connectors → Higgsfield → Connect**, and sign in.
+Connect Higgsfield to your Claude account: on claude.ai, open **Settings → Connectors → Higgsfield → Connect**, and sign in with the **shared team Higgsfield account**, not a personal one.
 
 **6. Restart Claude Code and run it.**
 ```
@@ -88,6 +88,15 @@ cd ~/remake-system && claude
 cd ~/remake-system && git pull && ./install.sh
 ```
 
+## Product kits: in the shared Higgsfield account
+
+Brand and product references live as **elements in the shared Higgsfield account**: product images, characters, locations and voices. Every teammate sees the same ones; there are no Drive or Dropbox folders.
+
+- **Images:** one element folder per brand. Name elements `<Brand> <Product> (locked)`, `back`, `open`, `texture`. Characters are `<Brand> <Video> <Character>`.
+- **Text rules** (real size, scale check, label, cap and hand rules, application, claims): in the **description of the main product element**, plus the searchable properties `kit=product` and `height_in` / `height_cm`. Element descriptions hold up to 16,000 characters, so the rules travel with the images and every teammate reads the same version.
+- **Template:** `brands/_TEMPLATE product kit.md` has the format.
+- **Optional local copy:** `brands/<brand>/<product>.md`, git-ignored, for when Higgsfield can't be reached. Higgsfield stays the source of truth.
+
 ## What's in the repo
 
 | Path | What |
@@ -96,9 +105,9 @@ cd ~/remake-system && git pull && ./install.sh
 | `RULES.md` | Full standing rules: brief first, then reference; match the look in any format; length may differ; no music unless the brief says; 480p default; product and voice consistency; no credits without the approver's OK |
 | `SYSTEM.md` | The run order, with commands |
 | `install.sh` | One-step install and update |
-| `config.example.yaml` → `config.yaml` | Per-machine settings: resolution 480p, approver, output folder, brands folder, Higgsfield workspace. `config.yaml` is not in git |
+| `config.example.yaml` → `config.yaml` | Per-machine settings: resolution 480p, approver, output folder, Higgsfield elements scope, optional local kit folder. `config.yaml` is not in git |
 | `settings.yaml` | Team-wide: models, credit rates, QC thresholds; upscaling optional and off |
-| `brands/` | Product kits, one file per product: `brands/<brand>/<product>.md`, with its reference images in `brands/<brand>/refs/`. Only `_TEMPLATE product kit.md` is in git; real kits stay on each Mac or on a shared drive (set `brands_dir`) |
+| `brands/_TEMPLATE product kit.md` | How to set up a product in the shared Higgsfield account: element names and folder, the text rules for the main element's description, searchable properties |
 | `templates/` | Brief intake, look card, shot plan, `voices.json` (voice locks), QC table, batch README |
 | `tools/` | Local tools, run as `tools/py tools/<name>.py` (see below) |
 | `skill/SKILL.template.md` | The `/remake` command; `install.sh` writes it into `~/.claude/skills/remake/` |
@@ -127,7 +136,7 @@ The `.gitignore` keeps all of these out:
 - `config.yaml`;
 - videos, frames, images and audio;
 - reference ads and brief text;
-- brand product kits (only the blank template is shared);
+- brand product kits (they live as elements in the shared Higgsfield account; only the blank template is in git);
 - model weights (the installer fetches them).
 
 ## Troubleshooting
@@ -135,3 +144,4 @@ The `.gitignore` keeps all of these out:
 - **`rea-video` not found after install:** open a new Terminal and run `./install.sh` again.
 - **"SenseVoice model missing":** run `rea-video asr <any video>` once, or `./install.sh` again.
 - **No Higgsfield tools in Claude Code:** connect Higgsfield on claude.ai (step 5), then restart Claude Code.
+- **`/remake` can't find a product's elements:** check that you connected the shared team account, not a personal one, and that the elements follow the names in `brands/_TEMPLATE product kit.md`.

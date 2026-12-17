@@ -12,7 +12,7 @@ The system is installed at `__SYS__` (`$SYS`). This file was written by `install
 - `$SYS/SYSTEM.md`
 - `$SYS/settings.yaml`
 - `$SYS/config.yaml`
-- the product kit named in the arguments, at `<brands_dir>/<brand>/<product>.md`
+- the product kit named in the arguments, **from the shared Higgsfield account**: `elements_search` for `<Brand> <Product>`, then `elements_get` on the main `(locked)` element. Its description holds the text rules. Use `<brands_dir>/<brand>/<product>.md` only if Higgsfield can't be reached.
 
 Then follow `SYSTEM.md` step by step.
 

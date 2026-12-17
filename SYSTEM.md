@@ -19,8 +19,13 @@
 ```
 
 - Fill in `brief-intake.md` from the brief first (rule 1).
-- Pick the product kit from `config.yaml → brands_dir`.
-- If the brand has no kit, copy `brands/_TEMPLATE product kit.md` and ask the approver for the missing facts: size, references.
+- **Load the product kit from the shared Higgsfield account** (scope: `config.yaml → higgsfield_elements_scope`):
+  - Run `elements_search` with the brand name, or in the brand's element folder, to find `<Brand> <Product> (locked)`, `back`, `open` and `texture`.
+  - Run `elements_get` on the main element. Its **description is the kit's text rules** (size, scale, label, hands, application, claims), and its properties include `height_in` / `height_cm`.
+  - Use only elements with status `completed`, preferably review status `approved`.
+- If the brief disagrees with the element description (size, texture), the brief wins for this video. Note it in the README and ask the approver before editing the shared element.
+- If the product has no elements yet, follow `brands/_TEMPLATE product kit.md` and ask the approver for the photos and facts. Creating elements costs no credits, but it changes the shared account, so ask first.
+- Only if Higgsfield can't be reached, read the local fallback at `brands_dir/<brand>/<product>.md`.
 
 ## 1. Reference breakdown: rea-video Part one only (runs locally)
 
@@ -79,7 +84,7 @@ There is no cloud VLM: Claude does the visual review.
 
 ## 5. Generate (only after the OK, within the approved amount, in `config.yaml → higgsfield_workspace`)
 
-1. **Masters, if new:** character sheets and a location still. Lock them; every shot uses the same ones.
+1. **Masters, if new:** character sheets and a location still. Once the approver approves them, save each as an element in the shared account (`<Brand> <Video> <Character>`, review status approved) so every teammate reuses the same ones. Every shot uses them.
 2. **Start frames:** Nano Banana Pro 1K, 9:16, with the masters, location and product kit refs attached.
    - Look at every frame against QC points 1, 3, 5, 6 and 9 before using it.
    - A frame retake costs 2 credits. Stay inside the budget, or ask.
