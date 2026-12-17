@@ -5,7 +5,9 @@ This system remakes a reference ad shot by shot for any brand and any format (Pi
 - the **reference** gives the cuts and the look;
 - a **product kit** gives the product.
 
-You run it from Claude Code with `/remake`. It never spends Higgsfield credits until the approver OKs a quote.
+**Goal:** the output is a **99–100% match to the reference video, shot by shot**: same cuts, framing, timing, performance, captions, sound design and look. Only the brand and product are swapped in, along with the brief's script and any brief-specific changes.
+
+You run it from Claude Code with `/remake`. Because the system is general, **you tell it the brand and product every time**; if you don't, it asks before doing anything else. It never spends Higgsfield credits until the approver OKs a quote.
 
 This is a private repo. Claude Code reads the key rules from `CLAUDE.md`.
 
@@ -13,7 +15,7 @@ This is a private repo. Claude Code reads the key rules from `CLAUDE.md`.
 
 ## What it does, step by step
 
-1. **Sets up the video folder**, using the templates.
+1. **Asks for the brand and product** if they weren't given (names, Higgsfield elements, size and label rules), then **sets up the video folder** from the templates.
 2. **Breaks down the reference** with rea-video, Part one only, all on this Mac.
 3. **Writes the reference look card:** style, light, depth of field, skin, grade and sharpness.
 4. **Plans shot by shot:** one shot of ours for every reference cut, with the brief's lines word for word. It locks one voice per character.

@@ -16,7 +16,16 @@ The system is installed at `__SYS__` (`$SYS`). This file was written by `install
 
 Then follow `SYSTEM.md` step by step.
 
-**Arguments:** `<reference video> <brief link or file> <brand/product kit> [video folder]`. If any of the first three is missing, ask for it.
+**Arguments:** `<reference video> <brief link or file> <brand>/<product> [video folder]`.
+
+**Goal:** the output is a **99–100% match to the reference video, shot by shot**: same cuts, framing, timing, performance, captions, sound design and look. Only the brand and product are swapped in, along with the brief's script and any brief-specific changes.
+
+**Brand and product are given every run.** This is a general system: never assume or reuse a brand. If the person running `/remake` hasn't said them, ask first, before any other step:
+- the brand and product names;
+- the Higgsfield element ids or names for the product (or images to make into elements, with the approver's OK);
+- the product details: real size, label and cap rules, how it's held, how it's applied, claims, if they aren't already in the main product element's description.
+
+If the reference video or brief is missing, ask for it too.
 
 **Hard rules, repeated here so they can't be missed:**
 - **Credits:**

@@ -1,5 +1,7 @@
 # Remake System: run order
 
+**Goal:** the output is a **99–100% match to the reference video, shot by shot**: same cuts, framing, timing, performance, captions, sound design and look. Only the brand and product are swapped in, along with the brief's script and any brief-specific changes.
+
 **Inputs**
 - A reference video.
 - A brief (Notion page or file).
@@ -13,6 +15,11 @@
 `RULES.md` applies at every step. `$SYS` is this folder, and `$V` is the video folder; if none is given, use a new folder under `config.yaml → output_folder`. Every tool runs through `"$SYS/tools/py"`, the package's own Python, isolated. Per-machine settings (resolution, approver, output folder, brands folder, Higgsfield workspace) are in `config.yaml`; team-wide ones are in `settings.yaml`.
 
 ## 0. Set up
+
+**Brand and product are given every run.** This is a general system: never assume or reuse a brand. If the person running `/remake` hasn't said them, ask first, before any other step:
+- the brand and product names;
+- the Higgsfield element ids or names for the product (or images to make into elements, with the approver's OK);
+- the product details: real size, label and cap rules, how it's held, how it's applied, claims, if they aren't already in the main product element's description.
 
 ```
 "$SYS/tools/new_project.sh" "$V"     # folders + templates; copies the reference to $V/ref.mp4 yourself

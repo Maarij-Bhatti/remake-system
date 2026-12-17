@@ -2,7 +2,14 @@
 
 This repo remakes a reference ad shot by shot. Run it with `/remake`; the steps are in `SYSTEM.md` and the full rules in `RULES.md`.
 
+
+**Goal:** the output is a **99–100% match to the reference video, shot by shot**: same cuts, framing, timing, performance, captions, sound design and look. Only the brand and product are swapped in, along with the brief's script and any brief-specific changes.
+
 **Key rules**
+0. **Brand and product are given every run.** This is a general system: never assume or reuse a brand. If the person running `/remake` hasn't said them, ask first, before any other step:
+   - the brand and product names;
+   - the Higgsfield element ids or names for the product (or images to make into elements, with the approver's OK);
+   - the product details: real size, label and cap rules, how it's held, how it's applied, claims, if they aren't already in the main product element's description.
 1. **Credits:**
    - **No Higgsfield credits without the approver's spelled-out OK** (`config.yaml → approver`).
    - Stop at the Gate 1 quote (`tools/credit_quote.py`).
