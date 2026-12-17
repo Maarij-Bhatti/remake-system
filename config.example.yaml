@@ -1,0 +1,7 @@
+# Per-machine settings. install.sh copies this to config.yaml (not shared, not in git). Edit config.yaml, not this file.
+resolution_default: 480p          # 480p (decided 17 Dec 2026). 720p / 1080p only when asked; upscaling is optional and off by default
+approver: ""                      # whose spelled-out OK is needed before any credits are spent
+output_folder: ~/Videos/remakes   # where new video folders go when no folder is given
+brands_dir: ./brands              # product kits; can point to a shared folder
+higgsfield_workspace: ""          # the Higgsfield workspace to generate in (name as shown in Higgsfield); empty = your default
+language: en                      # report language for rea-video (--lang)

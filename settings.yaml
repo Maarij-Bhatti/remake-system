@@ -1,0 +1,37 @@
+# Remake System settings. Change these here; every run reads them.
+
+# Team-wide settings (same on every machine). Per-machine settings are in config.yaml (made by install.sh from config.example.yaml).
+
+# --- Generation -------------------------------------------------------------
+resolution_default_fallback: 480p   # used if config.yaml has none
+upscale: off                        # optional step, off by default; quote it and ask before spending
+start_frames:
+  model: nano_banana_pro
+  resolution: 1k
+  aspect: "9:16"               # video and start frames are 9:16; character sheets may use any format
+  credits_each: 2
+video:
+  model: seedance_2.5          # omni_reference: start_image + image_references + audio_references (voice locks)
+  clip_seconds: 4              # 4 s is the minimum; trim in the edit
+  credits_per_second: {480p: 3, 720p: 7, 1080p: 16}
+  finalize_draft_1080p_per_4s: 64   # 480p drafts can be finalized at 1080p via draft_job_id within 7 days
+  note: check rates with Higgsfield estimate_video_cost / estimate_image_cost before each quote (free)
+upscale_per_4s: {bytedance_standard_1080p: 0.81, bytedance_pro_1080p: 8.08, video_upscale: 2}
+
+# --- Edit ------------------------------------------------------------------
+edit:
+  fps: 24
+  loudness_lufs: -16
+  music: false                 # true only if the brief asks for it
+  bed_db: -7                   # ambience bed from quiet parts of our own clips
+  captions: brief style; never over the product label
+
+# --- QC thresholds ----------------------------------------------------------
+qc:
+  lipsync_ms: 42               # ±1 frame at 24 fps
+  voice_pitch_tolerance_st: 3  # semitones from the character's locked pitch
+  words: exact                 # speech-to-text must match the brief word for word
+
+# --- Local tools ---------------------------------------------------------------
+# All tools run with the package's own Python: tools/py <tool>.py ...  (= .venv/bin/python -I)
+# rea-video is the installed CLI (never edit its repo). Models live in $REA_VIDEO_MODELS or ~/.cache/rea-video/models.

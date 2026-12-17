@@ -1,0 +1,3 @@
+#!/bin/zsh
+# Runs a tool with the package's own Python, isolated: tools/py tools/edit_cut.py ...
+exec "${0:A:h:h}/.venv/bin/python" -I "$@"

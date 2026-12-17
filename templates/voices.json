@@ -1,0 +1,7 @@
+{
+  "_how": "One locked voice per character. voice_ref_id = the Higgsfield audio reference used on EVERY line. locked_hz = median pitch of the approved sample, measured with tools/pitch.py. lines = clip name + speaker for one-speaker clips; fill as clips are made. Run tools/pitch_check.py voices.json clips/",
+  "voices": {
+    "CHARACTER": {"voice_ref_id": "", "locked_hz": 0, "tolerance_st": 3, "tone": "e.g. calm, low, warm; never shouting"}
+  },
+  "lines": []
+}

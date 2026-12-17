@@ -1,0 +1,26 @@
+# per-machine and secrets
+config.yaml
+.env
+*.env
+*.key
+*token*
+.venv/
+__pycache__/
+.DS_Store
+# media and client material never go in the repo
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.pdf
+# brand product kits stay local (or on a shared drive); only the blank template is in git
+brands/*
+!brands/_TEMPLATE product kit.md
+# model weights are fetched by install.sh
+*.onnx
+models/
