@@ -111,7 +111,7 @@ Brand and product references live as **elements in the shared Higgsfield account
 | `settings.yaml` | Team-wide: models, credit rates, QC thresholds; upscaling optional and off |
 | `brands/_TEMPLATE product kit.md` | How to set up a product in the shared Higgsfield account: element names and folder, the text rules for the main element's description, searchable properties |
 | `templates/` | Brief intake, look card, shot plan, `voices.json` (voice locks), QC table, batch README |
-| `tools/` | Local tools, run as `tools/py tools/<name>.py` (see below) |
+| `tools/` | Local tools, run as `tools/py tools/<name>.py`, or `tools\py.cmd tools\<name>.py` on Windows (see below) |
 | `skill/SKILL.template.md` | The `/remake` command; `install.sh` writes it into `~/.claude/skills/remake/` |
 
 ### Tools

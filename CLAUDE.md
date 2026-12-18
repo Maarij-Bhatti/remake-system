@@ -29,7 +29,7 @@ This repo remakes a reference ad shot by shot. Run it with `/remake`; the steps 
     - Use Part one only.
     - Never run its `plan`, `remake`, `remake-run`, `drive`, `code-remake` or `assemble` steps.
     - Never edit its repo.
-11. **Tools:** run them as `tools/py tools/<name>.py`. Settings live in `config.yaml` (per machine, not in git) and `settings.yaml` (team-wide).
+11. **Tools:** run them as `tools/py tools/<name>.py` (on Windows, `tools\py.cmd tools\<name>.py`). Settings live in `config.yaml` (per machine, not in git) and `settings.yaml` (team-wide).
 12. **Higgsfield:** the whole team uses one shared account. Characters, locations, products and voices are reused from its elements. Ask before creating or editing elements there; it changes them for everyone.
 13. **Never commit** keys, `.env` files, `config.yaml`, media (video, frames, audio), reference ads, brief text, brand product kits or model weights. Keep the repo brand-agnostic: no brand or product names.
 14. **Repo:** private, under the owner's account, with no collaborators unless the owner adds them.

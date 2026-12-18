@@ -36,5 +36,5 @@ qc:
   words: exact                 # speech-to-text must match the brief word for word
 
 # --- Local tools ---------------------------------------------------------------
-# All tools run with the package's own Python: tools/py <tool>.py ...  (= .venv/bin/python -I)
+# All tools run with the package's own Python: tools/py <tool>.py ...  (= .venv/bin/python -I; on Windows tools\py.cmd = .venv\Scripts\python.exe -I)
 # rea-video is the installed CLI (never edit its repo). Models live in $REA_VIDEO_MODELS or ~/.cache/rea-video/models.
